@@ -1,15 +1,19 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+
 # Python
 __pycache__/
-*.pyc
+*.py[cod]
+.venv/
 venv/
-env/
+.pytest_cache/
 
-# Data files (don't upload saved user data)
-budget_data.json
+# Database backups / local test artifacts
+*.dump
+*.sql.bak
+*.log
 
-# VS Code
-.vscode/
-
-# OS files
-.DS_Store
-Thumbs.db
+# Node dependencies for docs generator
+Documents/docs_build/node_modules/

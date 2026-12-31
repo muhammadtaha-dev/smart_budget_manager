@@ -1,154 +1,101 @@
 import datetime
 
 # SMART BUDGET MANAGER
-# A simple monthly expense tracking system
+# Simple monthly expense tracking console prototype (archived).
+# The web application uses app.py + PostgreSQL; this file is kept as the
+# original console prototype. Importing it has no side effects.
 
 
-# List that stores user budget information
-budget_list:list=[]
+budget_list: list = []
+budget_info: dict = {}
 
 
-def AddExpense(Category,Item,Amount):
-
-    current_date=datetime.datetime.now()
-
-    expenses:dict={
-
-        "Category":Category,
-
-        "Item":Item,
-
-        "Amount":Amount,
-
-        "Month":current_date.strftime("%B"),
-
-        "Year":current_date.year
+def AddExpense(Category, Item, Amount):
+    current_date = datetime.datetime.now()
+    return {
+        "Category": Category,
+        "Item": Item,
+        "Amount": Amount,
+        "Month": current_date.strftime("%B"),
+        "Year": current_date.year,
     }
-
-    return expenses
 
 
 def Total_Spending():
-
-    total:float=0
-
+    total: float = 0
     for i in budget_info["Expenses"]:
-
-        total+=i["Amount"]
-
+        total += i["Amount"]
     return total
 
 
 def Check_Budget():
-
-    total_amount:float=Total_Spending()
-
-    if total_amount>budget_info["Total Budget"]:
-
+    total_amount: float = Total_Spending()
+    if total_amount > budget_info["Total Budget"]:
         print("Danger! Budget exceeded.")
-
-    elif total_amount>=budget_info["Total Budget"]*0.8 and total_amount<=budget_info["Total Budget"]:
-
+    elif total_amount >= budget_info["Total Budget"] * 0.8 and total_amount <= budget_info["Total Budget"]:
         print("Warning! Near budget limit.")
-
     else:
-
         print("Budget is under control!")
 
 
-print("********WELCOME TO SMART BUDGET MANAGER********")
+def main():
+    global budget_info
+    print("********WELCOME TO SMART BUDGET MANAGER********")
 
+    name: str = str(input("Enter your name: "))
+    age: int = int(input("Enter your age: "))
+    total_budget: float = float(input("Enter your total budget: "))
 
-# Take user details
-name:str=str(input("Enter your name: "))
-age:int=int(input("Enter your age: "))
-total_budget:float=float(input("Enter your total budget: "))
+    budget_info = {
+        "Name": name,
+        "Age": age,
+        "Total Budget": total_budget,
+        "Expenses": [],
+    }
+    budget_list.append(budget_info)
 
+    while True:
+        print("\n1.Add Expense")
+        print("2.Show Expenses")
+        print("3.Total Spending")
+        print("4.Check Budget")
+        print("5.Exit")
 
-# Store user information in dictionary
-budget_info:dict={
+        try:
+            option: int = int(input("Enter choice (1-5): "))
+        except ValueError:
+            print("Invalid choice!")
+            continue
 
-    "Name":name,
-    "Age":age,
-    "Total Budget":total_budget,
-
-    # Empty list to store expenses
-    "Expenses":[]
-}
-
-
-# Store user data in main budget list
-budget_list.append(budget_info)
-
-
-# MAIN MENU LOOP
-# Runs continuously until user exits
-while True:
-
-    # Display menu
-    print("\n1.Add Expense")
-    print("2.Show Expenses")
-    print("3.Total Spending")
-    print("4.Check Budget")
-    print("5.Exit")
-
-
-    # Take menu choice from user
-    option:int=int(input("Enter choice (1-5): "))
-
-
-    # Match-case menu system
-    match option:
-
-        # CASE 1=Add Expense
-        case 1:
-
-            Category:str=str(input("Enter the category: "))
-            Item:str=str(input("Enter item name: "))
-            Amount:float=float(input(f"Enter amount of {Item}: "))
-
-            budget_info["Expenses"].append(
-                AddExpense(Category,Item,Amount)
-            )
-
-        # CASE 2=Show Expenses
-        case 2:
-
-            if len(budget_info["Expenses"])==0:
-
+        if option == 1:
+            category: str = str(input("Enter the category: "))
+            item: str = str(input("Enter item name: "))
+            try:
+                amount: float = float(input(f"Enter amount of {item}: "))
+            except ValueError:
+                print("Invalid amount!")
+                continue
+            budget_info["Expenses"].append(AddExpense(category, item, amount))
+        elif option == 2:
+            if len(budget_info["Expenses"]) == 0:
                 print("No Expense!")
-
             else:
-
                 for i in budget_info["Expenses"]:
-
-                    print("Category: ",i["Category"])
-                    print("Item: ",i["Item"])
-                    print("Amount: ",i["Amount"])
-                    print("Month: ",i["Month"])
-                    print("Year: ",i["Year"])
-
-
-        # CASE 3=Show Total Spending
-        case 3:
-
+                    print("Category: ", i["Category"])
+                    print("Item: ", i["Item"])
+                    print("Amount: ", i["Amount"])
+                    print("Month: ", i["Month"])
+                    print("Year: ", i["Year"])
+        elif option == 3:
             print(Total_Spending())
-
-
-        # CASE 4=Check Budget Status
-        case 4:
-
+        elif option == 4:
             Check_Budget()
-
-
-        # CASE 5=Exit Program
-        case 5:
-
+        elif option == 5:
             print("Thanks for using Smart Budget Manager!")
             break
-
-
-        # DEFAULT CASE=Invalid Input
-        case _:
-
+        else:
             print("Invalid choice!")
+
+
+if __name__ == "__main__":
+    main()
